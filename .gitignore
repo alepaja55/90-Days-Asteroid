@@ -1,0 +1,10 @@
+# Claves de firma: NUNCA se suben al repo
+*.keystore
+*.jks
+keystore.env
+
+# Salidas de compilación temporales
+compiled/
+classes/
+dex/
+assets/

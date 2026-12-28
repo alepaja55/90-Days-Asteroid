@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.alejandro.daysasteroid"
+    android:versionCode="1"
+    android:versionName="1.0.0">
+
+    <!-- minSdk 26 (Android 8) · targetSdk 37 (Android 17): funciona en Android
+         8 a 17 y en versiones futuras sin bloqueos por versión antigua. -->
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="37" />
+
+    <!-- Solo para el autoactualizador: comprobar/descargar la versión nueva
+         desde GitHub e instalarla. El juego en sí funciona 100% offline. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application
+        android:label="90 Days Asteroid"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@style/AppTheme"
+        android:allowBackup="true"
+        android:supportsRtl="true"
+        android:hardwareAccelerated="true"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Sirve el APK descargado al instalador del sistema (autoactualizador). -->
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="com.alejandro.daysasteroid.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
