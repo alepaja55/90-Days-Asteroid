@@ -59,7 +59,9 @@ Detalle divertido: el **28 de diciembre** (Día de los Inocentes) aparece de vez
 cuando un monigote de papel sobre el asteroide. Pícalo antes de que se escape y te
 llevas cristal estelar o créditos de regalo. 🎭 Y el **31 de diciembre y el
 1 de enero** hay fuegos artificiales sobre el asteroide para celebrar el
-Fin de Año. 🎆
+Fin de Año. 🎆 Y el **31 de diciembre** aparecen las **🍇 12 uvas cósmicas**:
+mientras minas van saliendo una a una sobre el asteroide; pícalas y cada una
+da créditos y cristal estelar, y la duodécima un bonus grande de Año Nuevo.
 
 ## ⬆️ Autoactualizador
 

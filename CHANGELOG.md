@@ -1,5 +1,17 @@
 # 📜 Historial de cambios
 
+## [1.1.1] — 2026-12-31
+
+- 🍇 **Evento de Fin de Año: las 12 uvas cósmicas** (solo el 31 de diciembre).
+  Mientras minas aparecen uvas sobre el asteroide, una a una hasta 12: pícalas
+  y cada una da créditos y cristal estelar, con fuegos artificiales; la
+  duodécima da un bonus grande de Año Nuevo. Contador «🍇 Uvas cósmicas: X / 12»
+  en pantalla. Todo lo demás igual que la 1.1.0: horizontal permanente, texto
+  desplegable/replegable, autoactualizador y partida guardada conservada.
+- ℹ️ Nota: `version.json` seguirá apuntando a la 1.0.0 hasta que el APK de la
+  1.1.1 esté subido a este repo y verificado; entonces el autoactualizador
+  ofrecerá la 1.1.1.
+
 ## [1.1.0] — 2026-12-31
 
 Actualización especial de Fin de Año. 🎆

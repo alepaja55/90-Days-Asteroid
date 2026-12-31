@@ -58,6 +58,12 @@
   td{padding:4px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
   td:last-child{text-align:right;color:#ffe27a;font-weight:700}
 
+  .grape{position:fixed;z-index:9;font-size:44px;line-height:1;background:none;border:none;padding:6px;
+    cursor:pointer;filter:drop-shadow(0 0 10px rgba(192,125,255,.95));animation:grapeBob 1.1s ease-in-out infinite alternate}
+  @keyframes grapeBob{from{transform:translateY(-5px) rotate(-6deg)}to{transform:translateY(6px) rotate(6deg)}}
+  #grapeHud{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 86px);
+    z-index:8;background:rgba(30,10,50,.85);border:1px solid #c07dff;color:#ecd9ff;border-radius:999px;
+    padding:6px 14px;font-size:14px;font-weight:700;pointer-events:none;display:none}
   /* ===== Horizontal permanente, tipo película (desde la 1.1.0) ===== */
   @media (orientation:landscape){
     .hud{padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 12px) 6px calc(env(safe-area-inset-left) + 12px)}
@@ -96,6 +102,7 @@
 </div>
 
 <div id="combo"></div>
+<div id="grapeHud"></div>
 <div id="toast"></div>
 <div id="updateBar" class="hidden" style="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:10;background:rgba(20,40,20,.92);border:1px solid #7dffcb;border-radius:16px;padding:12px 14px;font-size:14px">
   <b id="updateTxt">⬆️ Hay una versión nueva</b>
@@ -282,17 +289,65 @@ function maybeMonigoteHit(px,py){
   }
 }
 
+/* ===== Evento Fin de Año: 12 uvas cósmicas (solo el 31 de diciembre) ===== */
+let grapesEaten=0,grapesSpawned=0,grapeNext=0,grapeEls=[];
+function isUvas(){const d=new Date();return d.getMonth()===11&&d.getDate()===31}
+function clearGrapes(){grapeEls.forEach(e=>e.remove());grapeEls=[];$("grapeHud").style.display="none"}
+function grapeHudUpdate(){
+  const el=$("grapeHud");
+  if(isUvas()&&phase==="mining"){el.style.display="block";
+    el.textContent="🍇 Uvas cósmicas: "+grapesEaten+" / 12"}
+  else el.style.display="none";
+}
+function grapeFireworks(n){
+  ["#ffd94d","#c07dff","#37d5ff","#7dffcb","#ff7ab8"].forEach(c=>spawnParticles(c,n||26));
+  if(typeof spawnFirework==="function")spawnFirework();
+  shake=Math.max(shake,0.25);
+}
+function spawnGrape(){
+  if(grapesSpawned>=12||phase!=="mining")return;
+  grapesSpawned++;
+  const b=document.createElement("button");b.className="grape";b.textContent="🍇";
+  b.setAttribute("aria-label","Uva cósmica");
+  b.style.left=(innerWidth*(0.22+Math.random()*0.5))+"px";
+  b.style.top=(innerHeight*(0.28+Math.random()*0.42))+"px";
+  const kill=setTimeout(()=>{b.remove();grapeEls=grapeEls.filter(e=>e!==b);
+    if(grapesSpawned<12)grapeNext=performance.now()+1200},9000);
+  b.addEventListener("pointerdown",e=>{
+    e.stopPropagation();e.preventDefault();clearTimeout(kill);
+    b.remove();grapeEls=grapeEls.filter(x=>x!==b);
+    grapesEaten++;grapeFireworks(22);beamFlash=1;
+    const credits=Math.floor((50+grapesEaten*25)*Math.pow(1.45,S.tool));
+    S.credits+=credits;S.totalEarned+=credits;
+    const v=Math.min(Math.max(0,cargoCap()-cargoValue),(4+S.tool*2)*MINERALS[5].value);
+    cargoValue+=v;cargoByMineral.cristal=(cargoByMineral.cristal||0)+v;
+    if(grapesEaten>=12){
+      const bonus=Math.floor(1200*Math.pow(1.5,S.tool));
+      S.credits+=bonus;S.totalEarned+=bonus;grapeFireworks(60);setTimeout(()=>grapeFireworks(60),350);
+      toast("🎆 ¡12 UVAS! ¡Feliz Año Nuevo, minero! Bonus +"+fmt(bonus)+" créditos",5200);
+    }else{
+      toast("🍇 ¡Uva "+grapesEaten+" de 12! +"+fmt(credits)+" créditos y cristal estelar",2400);
+      grapeNext=performance.now()+900+Math.random()*1400;
+    }
+    save();updateHUD();grapeHudUpdate();
+  });
+  document.body.appendChild(b);grapeEls.push(b);
+}
+
 /* ============ Flujo de turno ============ */
 function startShift(){
   if(S.finished)return;
   phase="mining";o2=oxygenSecs();cargoValue=0;cargoByMineral={};combo=0;
   dayPrice=priceForDay();
   monigote.active=false;monigote.next=performance.now()+2200+Math.random()*1800;
+  grapesEaten=0;grapesSpawned=0;clearGrapes();grapeNext=performance.now()+1800;
+  if(isUvas())setTimeout(()=>toast("🍇 ¡12 uvas cósmicas sobre el asteroide! Pícalas para llevarte botín extra",3600),900);
+  grapeHudUpdate();
   toast("☄️ Día "+S.day+" — precio del mineral hoy: ×"+dayPrice.toFixed(2).replace(".",","),2600);
   applyLayout();updateHUD();
 }
 function endShift(fainted){
-  stopHold();phase="hangar";
+  stopHold();phase="hangar";clearGrapes();
   let kept=cargoValue;
   if(fainted){kept=cargoValue*(S.insurance*0.25);
     toast("😵 Te desmayaste sin oxígeno. El módulo te rescata y conservas "+fmt(kept)+" de carga.",4200)}
@@ -529,6 +584,7 @@ function frame(now){
       }
     }
   }
+  if(phase==="mining"&&isUvas()&&grapesSpawned<12&&grapeEls.length===0&&now>grapeNext)spawnGrape();
   saveTimer+=dt;if(saveTimer>5){saveTimer=0;save()}
   shake=Math.max(0,shake-dt*1.8);beamFlash=Math.max(0,beamFlash-dt*5);
 
@@ -625,7 +681,7 @@ refreshPanel();updateHUD();applyLayout();
 requestAnimationFrame(frame);
 setInterval(()=>{if(phase==="hangar"){updateHUD()}},1000);
 /* ============ Autoactualizador (GitHub) ============ */
-const APP_VERSION="1.1.0", APP_VERSION_CODE=2;
+const APP_VERSION="1.1.1", APP_VERSION_CODE=3;
 const UPDATE_URL="https://raw.githubusercontent.com/alepaja55/90-Days-Asteroid/main/version.json";
 let pendingApkUrl=null;
 function checkUpdates(manual){
