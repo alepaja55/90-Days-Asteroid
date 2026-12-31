@@ -23,7 +23,9 @@ perforadores y cañones de nave, hasta que no quede roca… o hasta que se acabe
 
 - **Android 8.0 (API 26) o superior**, compilado con **targetSdk 37 (Android 17)**,
   así que funciona en Android 8–17 y en versiones futuras sin bloqueos por versión antigua.
-- Pensado para pantallas táctiles en vertical (probado en un Samsung Galaxy A25).
+- **Horizontal permanente, tipo película** (desde la 1.1.0): el juego se abre en
+  apaisado y se queda así, con el panel a la derecha y el asteroide 3D ocupando
+  todo el ancho (probado en un Samsung Galaxy A25).
 - El juego funciona **100 % sin conexión**. Solo usa internet para el autoactualizador
   (ver más abajo); si no hay conexión, se juega igual.
 
@@ -40,7 +42,8 @@ Solo dos, y únicamente para actualizarse:
 - **Bajar al asteroide**: empieza el turno del día con el oxígeno contando.
 - **Picar**: toca o mantén el dedo sobre la roca 3D. Encadena golpes para el
   **combo 🔥** (multiplica el mineral hasta ×3) y ojo con los **críticos ×5**.
-- **Girar la vista**: arrastra el dedo, o usa los botones ⟲ ⟳.
+- **Girar la vista**: arrastra el dedo (al soltar sigue girando con inercia y
+  frena sola), o usa los botones ⟲ ⟳.
 - **Volver al módulo**: antes de que se acabe el oxígeno, para vender el mineral al
   precio del día (×0,80–×1,30). Si te desmayas, pierdes la carga… salvo tu seguro.
 - **Mejoras**: herramienta (del pico al agujero negro portátil), oxígeno, bodega,
@@ -54,7 +57,9 @@ Solo dos, y únicamente para actualizarse:
 
 Detalle divertido: el **28 de diciembre** (Día de los Inocentes) aparece de vez en
 cuando un monigote de papel sobre el asteroide. Pícalo antes de que se escape y te
-llevas cristal estelar o créditos de regalo. 🎭
+llevas cristal estelar o créditos de regalo. 🎭 Y el **31 de diciembre y el
+1 de enero** hay fuegos artificiales sobre el asteroide para celebrar el
+Fin de Año. 🎆
 
 ## ⬆️ Autoactualizador
 
